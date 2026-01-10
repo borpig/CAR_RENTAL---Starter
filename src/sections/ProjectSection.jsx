@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
 import { MoveRight } from "lucide-react";
 import ProjectCard from "../components/ProjectCard";
+
+import {featuredServices} from "../assets/assets";
+
 const ProjectSection = () => {
   return (
     <section className="section-padding bg-black">
@@ -30,9 +33,12 @@ const ProjectSection = () => {
 
         {/* PROJECT CARDS */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 lg:px-16">
-          <ProjectCard />
-          <ProjectCard />
-          <ProjectCard />
+          {featuredServices.map((service, index) => (
+            <ProjectCard
+              key={index}
+              {...service}
+            />
+          ))}
         </div>
       </div>
     </section>
